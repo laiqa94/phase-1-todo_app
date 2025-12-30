@@ -1,0 +1,100 @@
+Interactive Test Input Sequence for Manual Testing
+==================================================
+
+This file contains the exact sequence of inputs to manually test all features.
+Copy and paste these inputs when prompted by the application.
+
+Test Sequence:
+--------------
+
+1. Add first task
+   1
+   Buy groceries
+   Milk, bread, eggs, and vegetables
+
+2. Add second task
+   1
+   Write report
+   Complete the quarterly financial report
+
+3. Add third task
+   1
+   Call dentist
+   Schedule cleaning appointment for next month
+
+4. View all tasks
+   2
+
+5. Toggle task 1 to complete
+   5
+   1
+
+6. View tasks again (verify task 1 is complete)
+   2
+
+7. Toggle task 1 back to incomplete
+   5
+   1
+
+8. Update task 2 - change both title and description
+   3
+   2
+   Write quarterly report
+   Complete Q4 financial report with charts and analysis
+
+9. View tasks (verify update)
+   2
+
+10. Update task 3 - change only title
+    3
+    3
+    Schedule dentist
+    [leave empty - press Enter]
+
+11. View tasks (verify update)
+    2
+
+12. Delete task 2 - cancel first
+    4
+    2
+    n
+
+13. View tasks (verify task 2 still exists)
+    2
+
+14. Delete task 2 - confirm
+    4
+    2
+    y
+
+15. View tasks (verify task 2 is gone)
+    2
+
+16. Test error handling - invalid task ID
+    5
+    999
+
+17. Test error handling - empty title
+    1
+    [leave empty - press Enter]
+    Valid Title
+    Valid Description
+
+18. View final tasks
+    2
+
+19. Exit application
+    6
+    y
+
+Expected Results:
+-----------------
+- All tasks created with sequential IDs
+- Tasks display correctly in table format
+- Toggle changes status between complete/incomplete
+- Updates work for title, description, or both
+- Delete requires confirmation
+- Cancelled delete preserves task
+- Invalid IDs show error messages
+- Empty inputs show validation errors
+- Application exits cleanly with reminder message

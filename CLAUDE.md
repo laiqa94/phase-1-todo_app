@@ -208,3 +208,124 @@ Wait for consent; never auto-create ADRs. Group related decisions (stacks, authe
 
 ## Code Standards
 See `.specify/memory/constitution.md` for code quality, testing, performance, security, and architecture principles.
+
+---
+
+## Project-Specific Context
+
+### About This Project
+
+**In-Memory Todo Console Application** - A simple command-line todo manager built following Spec-Driven Development (SDD) methodology.
+
+**Technology Stack:**
+- Python 3.13+ (standard library only)
+- UV package manager
+- No external dependencies
+- No persistence layer
+
+**Current Phase:** Phase I Implementation Complete
+
+### Available Commands
+
+- `/sp.constitution` - View/update project constitution
+- `/sp.specify` - Create/modify feature specifications
+- `/sp.plan` - Generate implementation plans
+- `/sp.tasks` - Break down plans into actionable tasks
+- `/sp.implement` - Execute implementation from tasks
+- `/sp.adr` - Create Architectural Decision Records
+- `/sp.phr` - Create Prompt History Records
+
+### Project Structure
+
+```
+Todo_app/
+├── .specify/
+│   └── memory/
+│       └── constitution.md        # Project principles and standards
+├── specs/
+│   └── 001-todo-console/
+│       ├── spec.md                # Feature specification
+│       ├── plan.md                # Implementation plan
+│       └── tasks.md               # Task breakdown (47 tasks)
+├── src/
+│   ├── models/                    # Data layer
+│   │   ├── task.py                # Task dataclass
+│   │   └── task_status.py         # TaskStatus enum
+│   ├── services/                  # Business logic
+│   │   └── todo_service.py        # TodoService class
+│   ├── cli/                       # User interface
+│   │   ├── handlers.py            # Command handlers
+│   │   ├── menu.py                # Display utilities
+│   │   └── validators.py          # Input validation
+│   └── main.py                    # Application entry point
+├── history/
+│   ├── prompts/                   # Prompt History Records
+│   └── adr/                       # Architecture Decision Records
+├── pyproject.toml                 # Project metadata
+├── README.md                      # User documentation
+└── CLAUDE.md                      # This file
+```
+
+### Core Features Implemented
+
+1. **Add Task** - Create tasks with title and description (auto-generated ID)
+2. **View Tasks** - Display all tasks in formatted table
+3. **Update Task** - Modify task title and/or description
+4. **Delete Task** - Remove tasks with confirmation
+5. **Toggle Status** - Switch between complete/incomplete
+
+### Key Design Decisions
+
+1. **Storage**: Dictionary-based (`dict[int, Task]`) for O(1) operations
+2. **IDs**: Sequential generation starting from 1, no reuse
+3. **Status**: Enum-based (TaskStatus.COMPLETE/INCOMPLETE) for type safety
+4. **Error Handling**: Validation at CLI boundary, boolean returns from service
+5. **Separation**: Models → Services → CLI → Main (strict layer isolation)
+
+### Running the Application
+
+```bash
+# Activate virtual environment
+.venv\Scripts\activate  # Windows
+source .venv/bin/activate  # Linux/Mac
+
+# Run application
+python src/main.py
+```
+
+### Development Workflow
+
+1. Read `specs/001-todo-console/spec.md` for requirements
+2. Review `specs/001-todo-console/plan.md` for architecture
+3. Follow `specs/001-todo-console/tasks.md` for implementation order
+4. Adhere to `.specify/memory/constitution.md` principles
+5. Create PHRs for significant work sessions
+6. Suggest ADRs for architectural decisions
+
+### Testing Approach
+
+Manual testing recommended for current phase:
+- Add multiple tasks
+- View and verify display
+- Update fields (title only, description only, both)
+- Toggle status multiple times
+- Delete with confirmation
+- Test error cases (invalid IDs, empty inputs)
+
+### Future Phases (Out of Scope for Phase I)
+
+- File-based persistence
+- Database integration
+- Task categories/tags
+- Due dates and reminders
+- Search and filtering
+- Web interface
+- API endpoints
+
+### Important Notes
+
+- All data is volatile (lost on exit)
+- No undo functionality
+- Single-user only
+- Console interface only
+- Designed for extensibility (easy to add persistence layer later)

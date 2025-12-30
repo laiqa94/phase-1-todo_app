@@ -1,0 +1,13 @@
+[project]
+name = "todo-console"
+version = "0.1.0"
+description = "In-memory todo console application"
+requires-python = ">=3.13"
+readme = "README.md"
+authors = [
+    {name = "Todo Console Team"}
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
